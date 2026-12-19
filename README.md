@@ -2,6 +2,12 @@
 
 Glass themes, fonts and a LeetCode layout for Codeforces. Unofficial.
 
+![LeetCode layout with the code editor and a passed sample test, Catppuccin Mocha](screenshots/layout.png)
+
+| Themes and quick menu (Gruvbox) | Light theme (Catppuccin Latte) |
+| --- | --- |
+| ![Quick menu on the problem list](screenshots/menu.png) | ![LeetCode layout in a light theme](screenshots/layout-light.png) |
+
 ## Install
 
 **Chrome / Edge / Brave (121+)**

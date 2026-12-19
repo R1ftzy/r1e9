@@ -1,0 +1,318 @@
+/* r1e9: the Codeforces page. Everything hangs on html.r1 (the extension is on) or html.r1-dark / html.r1-light.
+   The --r1-* values come from core.js. Codeforces uses !important in many places, so this has to as well. */
+html.r1 {
+  --r1-muted: color-mix(in srgb, var(--r1-text) var(--r1-muted-a), transparent);
+  --r1-faint: color-mix(in srgb, var(--r1-text) var(--r1-faint-a), transparent);
+  --r1-line: color-mix(in srgb, var(--r1-text) 12%, transparent);
+  --r1-soft: color-mix(in srgb, var(--r1-text) 7%, transparent);
+  --r1-hover: color-mix(in srgb, var(--r1-text) 11%, transparent);
+  --r1-tone: color-mix(in srgb, var(--r1-accent) 20%, transparent);
+  --r1-panel: color-mix(in srgb, var(--r1-tint) var(--r1-panel-a), transparent);
+  --r1-menu: color-mix(in srgb, var(--r1-tint) var(--r1-menu-a), transparent);
+  --r1-edge: color-mix(in srgb, #fff var(--r1-rim), transparent);
+  --r1-glass: blur(var(--r1-panel-blur)) saturate(var(--r1-sat));
+  --r1-r2: calc(var(--r1-radius) * .6);      /* things inside a panel */
+  --r1-ok: #5fd38a; --r1-bad: #ff8086; --r1-info: #7fb2ff; --r1-warn: #ffc069;
+  --r1-shadow: 0 8px 32px rgb(0 0 0 / .28);
+  /* Codeforces' own */
+  --border-radius: var(--r1-radius); --notice-color: var(--r1-muted); --border-color: var(--r1-line); --muted-color: var(--r1-muted);
+  font-size: calc(10px * var(--r1-fs)) !important;
+  background: var(--r1-base) !important;
+  accent-color: var(--r1-accent);
+  scrollbar-color: color-mix(in srgb, var(--r1-text) 28%, transparent) transparent;
+}
+html.r1-dark { color-scheme: dark; --highlighted-blue-color: color-mix(in srgb, #7fb2ff 18%, transparent);
+  --highlighted-green-color: color-mix(in srgb, #5fd38a 18%, transparent); --success-color: #5fd38a; --warning-color: #ffc069; --error-color: #ff8086; }
+html.r1-light { color-scheme: light; --r1-ok: #1b7f3b; --r1-bad: #c0272d; --r1-info: #2457b0; --r1-warn: #96590a;
+  --r1-shadow: 0 8px 28px rgb(40 50 70 / .12); --r1-edge: rgb(255 255 255 / .7); }
+
+/* ---------- background layer ---------- */
+#r1-bg { display: none; }
+html.r1 #r1-bg { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--r1-base); }
+.r1-bg-pic, .r1-bg-dim { position: absolute; inset: 0; background: center / cover no-repeat; }
+.r1-bg-pic canvas { width: 100%; height: 100%; display: block; }
+html.r1 .r1-bg-dim { background: var(--r1-base); }
+
+/* ---------- page ---------- */
+html.r1 body { background: none !important; color: var(--r1-text) !important; }
+html.r1 #body { max-width: var(--r1-width); }
+html.r1 ::selection { background: color-mix(in srgb, var(--r1-accent) 45%, transparent); }
+html.r1 a { color: var(--r1-link); text-underline-offset: 2px; }
+html.r1 a.not-decorated, html.r1 .blog-entry-section-name { color: var(--r1-text); }
+html.r1 .notice, html.r1 .countdown, html.r1 .muted, html.r1 .contest-state-regular { color: var(--r1-muted) !important; }
+html.r1 .caption, html.r1 .roundbox .caption, html.r1 .contest-state-phase, html.r1 .comments .title { color: var(--r1-text) !important; }
+html.r1 .contest-state-phase { color: var(--r1-accent) !important; }
+html.r1 #footer { border-top-color: var(--r1-line); color: var(--r1-muted); }
+html.r1 hr { border-color: var(--r1-line); }
+html.r1.r1-noside #sidebar { display: none !important; }
+html.r1.r1-noside .content-with-sidebar { margin-right: 1em !important; }
+
+/* ---------- fonts ---------- */
+/* MathJax is left out, its hidden test box too: with another font there it thinks its own fonts are missing and draws
+   formulas as black pictures */
+html.r1-font body, html.r1-font body :is(div, p, span, a, li, td, th, h1, h2, h3, h4, h5, h6, label, button, input, select, caption, legend, small, b, strong, i, em):not(
+  pre *, code *, .ace_editor, .ace_editor *, [id^="MathJax"], [id^="MathJax"] *, [class*="MathJax"], [class*="MathJax"] *, [class*="MJX"], .monospaced, .tex-font-style-tt, .tex-font-style-tt *, [class*="icon-"], .las, .la, .lab, .input, .output, .test-example-line) {
+  font-family: var(--r1-font) !important; }
+html.r1-code :is(pre, code, kbd, samp, tt, textarea, .monospaced, .tex-font-style-tt, .ace_editor, .test-example-line), html.r1-code pre * { font-family: var(--r1-mono) !important; }
+html.r1 .problem-statement, html.r1 .topic .ttypography { line-height: var(--r1-lh) !important; }
+html.r1 .problem-statement p { line-height: inherit !important; }
+
+/* ---------- glass panels ---------- */
+html.r1 :is(.roundbox, .datatable, .problemindexholder, .topic, .comments, .diff-popup) { border: 1px solid var(--r1-line) !important; border-radius: var(--r1-radius) !important;
+  background: var(--r1-panel) !important; box-shadow: var(--r1-shadow), inset 0 1px 0 var(--r1-edge); color: var(--r1-text);
+  backdrop-filter: var(--r1-glass); -webkit-backdrop-filter: var(--r1-glass); }
+html.r1-noblur :is(.roundbox, .datatable, .problemindexholder, .topic, .comments) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* a panel in a panel: a plain tint, not glass on glass */
+html.r1 :is(.roundbox, .datatable, .problemindexholder, .topic, .comments, #facebox) :is(.roundbox, .datatable, .topic, .comments) {
+  background: var(--r1-soft) !important; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: var(--r1-r2) !important; }
+html.r1 .sidebox { overflow: hidden; }
+html.r1 .roundbox > :is(.roundbox-lt, .roundbox-rt, .roundbox-lb, .roundbox-rb), html.r1 .datatable :is(.lt, .rt, .lb, .rb, .ilt, .irt) { background: none !important; }
+html.r1 .roundbox .titled { border-bottom-color: var(--r1-line); margin: 0; padding: 9px 12px; }
+/* table panels: the title sits as far in as a sidebar's, the table the same distance from both sides and the bottom */
+html.r1 .datatable { padding-bottom: 6px !important; }
+html.r1 .datatable > .rb + div { padding: 8px 12px 4px !important; }
+html.r1 .datatable > .rb + div > div[style*="absolute"] { right: 12px !important; top: 9px !important; }
+html.r1 .datatable > .rb + div + div { margin: 4px 6px 0 !important; }
+html.r1 .roundbox .bottom-links { border-top-color: var(--r1-line); background: var(--r1-soft); }
+html.r1 .roundbox .rtable :is(td, th) { border-color: var(--r1-line); }
+html.r1 .roundbox .rtable { border-collapse: collapse; }
+html.r1 :is(.roundbox, .datatable) .dark { background-color: var(--r1-soft); }
+html.r1 .datatable :is(td, th) { border-color: var(--r1-line) !important; }
+html.r1 .datatable > div[style*="background"] { background: none !important; }
+html.r1 .datatable th { color: var(--r1-muted); font-weight: 600; }
+html.r1 .datatable tr:hover > td { background-color: var(--r1-soft); }
+html.r1 .datatable .filter input { background-color: var(--r1-soft); }
+html.r1 .sidebar-menu :is(li.active, li:hover) { background: var(--r1-soft) !important; }
+
+/* blog posts and comments stand on the bare page on Codeforces: here they get their own pane */
+html.r1 .topic { padding: 1.2em 1.4em; margin-bottom: 1.6em; }
+html.r1 .comments { padding: 1em 1.4em; }
+html.r1 .problemindexholder { padding: 1.4em 2em; margin-bottom: 1em; }
+html.r1 .topic .title, html.r1 .topic .title * { color: var(--r1-text) !important; }
+html.r1 .topic .title a:hover { color: var(--r1-accent) !important; }
+html.r1 .topic .content { border-left-color: var(--r1-tone); }
+html.r1 .topic-userpic, html.r1 .title-photo > div { border-color: var(--r1-line) !important; border-radius: var(--r1-r2); }
+html.r1 .collapsible-topic.collapsed .content .collapsible-topic-options:before { background-image: linear-gradient(transparent, color-mix(in srgb, var(--r1-tint) 85%, transparent)); }
+html.r1 .comment-table { border-color: transparent; }
+html.r1 .comment-table .info, html.r1 .comment-table .info .item a:not(.rated-user), html.r1 .comment-table .reply a { color: var(--r1-faint) !important; }
+html.r1 .comment-indent span { color: var(--r1-accent); }
+html.r1 .highlight { background-color: color-mix(in srgb, var(--r1-warn) 14%, transparent) !important; border-color: color-mix(in srgb, var(--r1-warn) 50%, transparent) !important; }
+html.r1 .highlight-blue { background-color: color-mix(in srgb, var(--r1-info) 14%, transparent) !important; border-color: color-mix(in srgb, var(--r1-info) 50%, transparent) !important; }
+html.r1 .highlighted-row :is(td, th) { background-color: color-mix(in srgb, var(--r1-info) 16%, transparent) !important; }
+html.r1 .spoiler-content { background: var(--r1-soft); border-color: var(--r1-line); border-radius: var(--r1-r2); }
+
+/* ---------- menu bar ---------- */
+html.r1 .menu-box { position: relative; z-index: 60; box-sizing: border-box; height: 46px; padding: 0 7px; line-height: normal; background: var(--r1-menu) !important;
+  backdrop-filter: blur(var(--r1-menu-blur)) saturate(var(--r1-sat)); -webkit-backdrop-filter: blur(var(--r1-menu-blur)) saturate(var(--r1-sat)); }
+html.r1-float .menu-box { position: sticky; top: 10px; }
+html.r1-float { scroll-padding-top: 72px; }
+html.r1-refract .menu-box { backdrop-filter: url(#r1-refract) !important; -webkit-backdrop-filter: url(#r1-refract) !important; }
+html.r1 .menu-list-container { display: flex; align-items: center; height: 100%; }
+html.r1 .menu-list-container > br { display: none; }
+html.r1 .main-menu-list { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; flex: 1; min-width: 0; }
+html.r1 .main-menu-list li { float: none; top: 0; margin: 0; padding: 0; border: none !important; border-radius: var(--r1-r2); transition: background .15s; }
+html.r1 .main-menu-list li a { font-size: 13.5px; line-height: 20px; padding: 5px 9px; text-transform: none; color: var(--r1-muted); border-radius: var(--r1-r2); white-space: nowrap; }
+html.r1 .main-menu-list li a:hover { color: var(--r1-text); background: var(--r1-soft); }
+html.r1 .main-menu-list li.current a { color: var(--r1-text); background: var(--r1-hover); font-weight: 600; }
+html.r1 .main-menu-list li.backLava { display: none !important; }
+html.r1 .menu-list li.item-highlighted * { color: var(--r1-bad); }
+html.r1 .menu-list-container form { display: flex; margin: 0; }
+html.r1 .menu-list-container .search { box-sizing: border-box; float: none; height: 30px; width: 130px; margin: 0; font-size: 12.5px; line-height: 20px; padding: 4px 10px 4px 26px; background-position: 6px 7px; }
+html.r1 .second-level-menu { top: -8px; }
+html.r1 #pageContent:has(> .second-level-menu) { padding-top: 2.9em; position: relative; }
+html.r1 .second-level-menu-list { height: auto; padding: 4px; margin: 0; overflow: visible; border-radius: calc(var(--r1-r2) + 4px); border: 1px solid var(--r1-line); background: var(--r1-panel); }
+html.r1 .second-level-menu-list li { margin: 0; padding: 0; border-radius: var(--r1-r2); }
+/* Codeforces gives these links side margins and nudges them down 1px: the gaps around them were then all different */
+html.r1 .second-level-menu-list li a { margin: 0; top: 0; color: var(--r1-muted); padding: 4px 12px; text-transform: none; font-size: 13px; line-height: 20px; height: auto; border-radius: inherit; }
+html.r1 .second-level-menu-list li a[href]:hover { color: var(--r1-text); background: var(--r1-soft); }
+html.r1 .second-level-menu-list li.current a { color: var(--r1-text); background: var(--r1-hover); font-weight: 600; }
+html.r1 .second-level-menu-list li.backLava { display: none !important; }
+html.r1 .second-level-menu-list li.noLava a { padding: 4px 6px; opacity: .4; }
+
+/* ---------- controls ---------- */
+html.r1 :is(input[type="text"], input[type="password"], input[type="email"], input[type="search"], input[type="number"], input:not([type]), textarea, select) {
+  background-color: var(--r1-soft) !important; color: var(--r1-text) !important; border: 1px solid var(--r1-line) !important; border-radius: min(8px, var(--r1-r2)); outline: none; }
+html.r1 :is(input, textarea, select):focus { border-color: var(--r1-accent) !important; }
+html.r1 select option, html.r1 select optgroup { background: var(--r1-tint); color: var(--r1-text); }
+html.r1 :is(input[type="submit"], input[type="button"], input[type="reset"], button):not(.ace_editor *) { background: var(--r1-hover) !important; color: var(--r1-text) !important;
+  border: 1px solid var(--r1-line) !important; border-radius: min(8px, var(--r1-r2)); cursor: pointer; transition: background .15s; }
+html.r1 :is(input[type="submit"], input[type="button"], input[type="reset"], button):not(.ace_editor *):hover { background: color-mix(in srgb, var(--r1-accent) 30%, transparent) !important; }
+html.r1 .tag-box, html.r1 ._FilterByTagsFrame_tagBox { background: var(--r1-soft) !important; border-color: var(--r1-line) !important; border-radius: min(8px, var(--r1-r2)) !important; color: var(--r1-text); box-shadow: none !important; backdrop-filter: none !important; }
+html.r1 .pagination a, html.r1 .pagination .arrow { color: var(--r1-text); }
+html.r1 .pagination .inactive { color: var(--r1-faint); }
+html.r1 .pagination span.active { background: var(--r1-tone); border-color: transparent; border-radius: min(8px, var(--r1-r2)); padding: .25em .6em; }
+html.r1 .red-link { background: var(--r1-tone); color: var(--r1-text) !important; border-radius: min(8px, var(--r1-r2)); }
+html.r1 .copier-small, html.r1 .input-output-copier { color: var(--r1-muted) !important; border-color: var(--r1-line) !important; border-radius: 6px; }
+html.r1 :is(.copier-small, .input-output-copier):hover { background: var(--r1-hover) !important; color: var(--r1-text) !important; }
+html.r1 div.alert, html.r1 .alert { text-shadow: none; color: var(--r1-text); background: var(--r1-soft); border-color: var(--r1-line); border-radius: var(--r1-r2); }
+html.r1 div.alert-info { background: color-mix(in srgb, var(--r1-info) 14%, transparent); }
+html.r1 div.alert-warning { background: color-mix(in srgb, var(--r1-warn) 14%, transparent); }
+html.r1 div.alert-error { background: color-mix(in srgb, var(--r1-bad) 14%, transparent); }
+html.r1 div.alert-success { background: color-mix(in srgb, var(--r1-ok) 14%, transparent); }
+
+/* ---------- pop-ups ---------- */
+html.r1 :is(.ac_results, #facebox .content, #datepick-div, .textcomplete-dropdown, #cboxContent, .SumoSelect > .optWrapper) { background: color-mix(in srgb, var(--r1-tint) max(var(--r1-menu-a), 80%), transparent) !important; color: var(--r1-text) !important;
+  border: 1px solid var(--r1-line) !important; border-radius: var(--r1-r2); box-shadow: 0 18px 50px rgb(0 0 0 / .4);
+  backdrop-filter: blur(var(--r1-menu-blur)) saturate(var(--r1-sat)); -webkit-backdrop-filter: blur(var(--r1-menu-blur)) saturate(var(--r1-sat)); }
+html.r1 #facebox .content { border-radius: var(--r1-radius); }
+html.r1 #facebox .popup { box-shadow: none; }
+html.r1 #facebox .close { background: none; }
+html.r1 .ac_odd { background: var(--r1-soft); }
+html.r1 .ac_over { background: var(--r1-tone); color: var(--r1-text); }
+html.r1 div.jGrowl :is(div.jGrowl-notification, div.jGrowl-closer) { background: color-mix(in srgb, var(--r1-tint) 90%, transparent); color: var(--r1-text); border: 1px solid var(--r1-line); border-radius: var(--r1-r2); opacity: 1; }
+html.r1 .test-for-popup :is(pre, .interactionLog) { background: var(--r1-soft); border-color: var(--r1-line); border-radius: var(--r1-r2); }
+
+/* ---------- text, problem statements, code ---------- */
+html.r1 div.ttypography, html.r1 div.ttypography :is(h1, h2, h3, h4, h5, h6, table, thead th) { color: var(--r1-text); }
+html.r1 div.ttypography blockquote { color: var(--r1-muted); border-color: var(--r1-line); }
+html.r1 div.ttypography :is(kbd, samp, var, tt) { color: var(--r1-muted); }
+html.r1 div.ttypography a { color: var(--r1-link); }
+html.r1 div.ttypography a:is(:hover, :focus) { background: var(--r1-tone); color: var(--r1-text); }
+html.r1 div.ttypography :is(table, th, td, hr, .bordertable, .bordered) { border-color: var(--r1-line) !important; }
+html.r1 div.ttypography .bordertable :is(thead th, tbody th[scope="row"]), html.r1 div.ttypography tbody tr:hover :is(th, td) { background: var(--r1-soft); }
+html.r1 div.ttypography .tt { background: var(--r1-soft); border-color: var(--r1-line); }
+html.r1 div.ttypography :is(pre, code) { color: color-mix(in srgb, var(--r1-accent) 35%, var(--r1-text)); }
+html.r1 div.ttypography code:not(pre code) { background: var(--r1-soft); border-radius: 5px; padding: 1px 4px; }
+html.r1 :is(pre.lstlisting, .prettyprint, pre#program-source-text) { background: rgb(0 0 0 / .16) !important; border: 1px solid var(--r1-line) !important; border-radius: var(--r1-r2); color: var(--r1-text) !important; }
+html.r1-light :is(pre.lstlisting, .prettyprint, pre#program-source-text) { background: rgb(0 0 0 / .035) !important; }
+html.r1 .problem-statement .sample-tests :is(.input, .output, .interaction-log) { border-color: var(--r1-line); overflow: hidden; }
+html.r1 .problem-statement .sample-tests .title { border-bottom-color: var(--r1-line); }
+html.r1 .problem-statement .sample-tests .input { border-radius: var(--r1-r2) var(--r1-r2) 0 0; }
+html.r1 .problem-statement .sample-tests .output { border-radius: 0 0 var(--r1-r2) var(--r1-r2); }
+/* the same inset as the boxes of the test pane */
+html.r1 .problem-statement .sample-tests :is(.input, .output) .title { padding: 6px 12px; }
+html.r1 .problem-statement .sample-tests :is(.input, .output) pre { padding: 8px 12px; }
+html.r1 .problem-statement .sample-tests pre { background: rgb(0 0 0 / .16); color: var(--r1-text); }
+html.r1-light .problem-statement .sample-tests pre { background: rgb(0 0 0 / .035); }
+html.r1 .problem-statement .test-example-line-even { background: var(--r1-soft); }
+html.r1 .problem-statement :is(.tex-tabular-border-left, .tex-tabular-border-right, .tex-tabular-border-top, .tex-tabular-border-bottom) { border-color: var(--r1-line) !important; }
+html.r1 :is(.interactionLog, .interaction-log) { color: var(--r1-text) !important; }
+html.r1 :is(.interactionLog, .interaction-log) .IN { background: color-mix(in srgb, var(--r1-info) 14%, transparent); }
+html.r1 :is(.interactionLog, .interaction-log) .OUT { background: var(--r1-soft); }
+html.r1 :is(.interactionLog, .interaction-log) .direction { color: var(--r1-faint); }
+html.r1 .MathJax, html.r1 div.ttypography .MathJax { color: inherit !important; }
+/* formulas that are pictures: black on nothing */
+html.r1-dark :is(img.tex-formula, .MathJax img, img.tex2jax_ignore) { filter: invert(1) hue-rotate(180deg); }
+/* figures with a see-through background are drawn for a white page */
+html.r1-dark .problem-statement img.tex-graphics { background: #f4f4f6; border-radius: var(--r1-r2); padding: 6px; }
+
+/* ---------- verdicts and problem states ---------- */
+html.r1 :is(.verdict-accepted, .verdict-accepted-challenged, .verdict-successful-challenge, .welldone, .cell-accepted) { color: var(--r1-ok) !important; }
+html.r1 :is(.verdict-failed, .verdict-challenged, .error, .disliked) { color: var(--r1-bad) !important; }
+html.r1 :is(.verdict-rejected, .verdict-unsuccessful-challenge, .cell-rejected) { color: var(--r1-info) !important; }
+html.r1 .verdict-waiting { color: var(--r1-muted); }
+html.r1 .warning { color: var(--r1-warn); }
+html.r1 .liked { color: var(--r1-accent) !important; }
+html.r1 .problems .accepted-problem td.act { background: color-mix(in srgb, var(--r1-ok) 20%, transparent) !important; }
+html.r1 .problems .accepted-problem td.id { border-left-color: var(--r1-ok) !important; }
+html.r1 .problems .rejected-problem td.act { background: color-mix(in srgb, var(--r1-bad) 20%, transparent) !important; }
+html.r1 .problems .rejected-problem td.id { border-left-color: var(--r1-bad) !important; }
+html.r1 .problems .submitted-verdict-problem td.act { background: color-mix(in srgb, var(--r1-info) 20%, transparent) !important; }
+html.r1 .problems .submitted-verdict-problem td.id { border-left-color: var(--r1-info) !important; }
+html.r1-dark .text-label-blue, html.r1-dark .text-label-info { color: var(--r1-info); }
+html.r1-dark :is(.text-label-yellow, .text-label-warning) { background: color-mix(in srgb, var(--r1-warn) 18%, transparent); }
+html.r1-dark :is(.text-label-red, .text-label-error) { background: color-mix(in srgb, var(--r1-bad) 18%, transparent); color: var(--r1-bad); }
+html.r1 :is(.text-label-gray, .text-label-muted) { background: var(--r1-soft); }
+
+/* rating colors: the same hues, light enough for dark glass */
+html.r1-dark :is(.user-black, .user-admin, .legendary-user-first-letter), html.r1-dark .user-legendary::first-letter, html.r1-dark .user-4000 { color: #fff !important; }
+html.r1-dark :is(.user-red, .user-fire, .user-legendary, .user-4000-first-letter), html.r1-dark .user-4000::first-letter { color: #ff6464 !important; }
+html.r1-dark .user-orange { color: #ffa940 !important; }
+html.r1-dark .user-yellow { color: #e6d84a !important; }
+html.r1-dark .user-violet { color: #dd7bff !important; }
+html.r1-dark .user-blue { color: #7d97ff !important; }
+html.r1-dark .user-cyan { color: #35d0c5 !important; }
+html.r1-dark .user-green { color: #56c96a !important; }
+html.r1-dark .user-gray { color: #a3a6ad !important; }
+
+html.r1-light :is(.user-red, .user-fire, .user-legendary, .user-4000-first-letter), html.r1-light .user-4000::first-letter { color: #c40000 !important; }
+html.r1-light .user-legendary::first-letter { color: #000 !important; }
+html.r1-light .user-orange { color: #b85c00 !important; }
+html.r1-light .user-cyan { color: #007a73 !important; }
+html.r1-light .user-yellow { color: #7d7a00 !important; }
+html.r1-light .user-gray { color: #5f5f5f !important; }
+/* Codeforces' own light gray, made for a white page */
+html.r1-light :is([style*="color:gray"], [style*="color: gray"], [style*="color:#888"], [style*="color: #888"], .notice, ._UserActivityFrame_caption, ._UserActivityFrame_counterDescription, ._nameBody small, .datatable ~ div[style*="width:35em"], div[style*="width:35em"]) { color: var(--r1-muted) !important; }
+
+/* ---------- colors written into the page (adapt.js) ---------- */
+html.r1-dark [data-r1b]:not(.roundbox, .datatable, .topic) { background-color: var(--r1b) !important; }
+html.r1-dark [data-r1f] { color: var(--r1f) !important; }
+/* #_ matches nothing: it only lends the rule an id's weight, over any !important of Codeforces' own */
+html.r1-dark :is(#_, [data-r1s]) { background-color: var(--r1s) !important; }
+html.r1-dark :is(#_, [data-r1t]) { color: var(--r1t) !important; }
+html.r1-dark svg :is(#_, [data-r1t]) { fill: var(--r1t) !important; }
+html.r1 [style*="rgb(185, 185, 185)"], html.r1 [style*="#B9B9B9"] { border-color: var(--r1-line) !important; }
+
+/* ---------- pictures made for a white page ---------- */
+/* the logo has a white background of its own: ui.js redraws it without (.r1-logo); this is for a logo it can't read */
+html.r1-dark #header img[src*="codeforces-"]:not(.r1-logo) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+html.r1-light #header img[src*="codeforces-"]:not(.r1-logo) { mix-blend-mode: multiply; }
+html.r1-dark img:is([src*="/icons/magnifier"], [src*="/icons/control"], [src*="close-10x10"], [src*="tablesorter"]) { filter: invert(1) hue-rotate(180deg) brightness(1.3); }
+
+/* ---------- code editor (submit page) and highlighted source ---------- */
+html.r1 .ace_editor { background: rgb(0 0 0 / .18) !important; color: var(--r1-text) !important; border: 1px solid var(--r1-line); border-radius: var(--r1-r2); }
+html.r1-light .ace_editor { background: rgb(255 255 255 / .6) !important; }
+html.r1 .ace_editor .ace_gutter { background: var(--r1-soft) !important; color: var(--r1-faint) !important; }
+html.r1 .ace_editor :is(.ace_marker-layer .ace_active-line, .ace_gutter-active-line) { background: var(--r1-soft) !important; }
+html.r1 .ace_editor .ace_marker-layer .ace_selection { background: color-mix(in srgb, var(--r1-accent) 35%, transparent) !important; }
+html.r1 .ace_editor .ace_cursor { color: var(--r1-text) !important; }
+html.r1 .ace_editor .ace_print-margin { background: var(--r1-line) !important; }
+html.r1-dark :is(.ace_editor :is(.ace_keyword, .ace_storage), :is(.prettyprint, .lstlisting) :is(.kwd, .tag)) { color: #c99bff !important; }
+html.r1-dark :is(.ace_editor .ace_string, :is(.prettyprint, .lstlisting) :is(.str, .atv)) { color: #9ddc8c !important; }
+html.r1-dark :is(.ace_editor .ace_comment, :is(.prettyprint, .lstlisting) .com) { color: #8a93a3 !important; }
+html.r1-dark :is(.ace_editor .ace_constant, :is(.prettyprint, .lstlisting) .lit) { color: #ffb86b !important; }
+html.r1-dark :is(.ace_editor :is(.ace_support, .ace_function), :is(.prettyprint, .lstlisting) :is(.typ, .atn)) { color: #7cc4ff !important; }
+html.r1-dark :is(.prettyprint, .lstlisting) :is(.pln, .pun, .opn, .clo) { color: var(--r1-text) !important; }
+html.r1-dark .prettyprint li { background: none !important; }
+
+/* ---------- LeetCode layout (problem pages) ----------
+   Nothing is moved in the page: the statement and the sidebar are placed over the left pane that lc.js draws. */
+@media screen {
+  html.r1-lc { --lc-top: 66px; --lc-left: calc((100vw - 28px) * var(--r1-lc-x)); overflow: hidden !important; }
+  html.r1-lc body { overflow: hidden !important; }
+  html.r1-lc :is(#footer, #header > div:first-child, #header > br, #body > br, #body > .alert, .button-up, .side-bell) { display: none !important; }
+  html.r1-lc #header { min-height: 0; height: 0; margin: 0; }
+  html.r1-lc .menu-box { position: fixed !important; top: 10px; left: 10px; right: 10px; margin: 0; }
+  /* who is signed in: into the menu bar, left of the search */
+  html.r1-lc #header .lang-chooser { position: fixed; z-index: 61; top: 10px; right: 196px; height: 46px; display: flex; align-items: center; font-size: 13px; white-space: nowrap; }
+  html.r1-lc #header .lang-chooser > div:first-child:has(a[href*="locale="]) { display: none; }
+  html.r1-lc :is(#pageContent, #sidebar) { position: fixed !important; z-index: 45; top: calc(var(--lc-top) + 43px); bottom: 11px; left: 11px; width: calc(var(--lc-left) - 2px) !important; min-height: 0;
+    box-sizing: border-box; margin: 0 !important; padding: 12px 20px 24px !important; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; visibility: hidden;
+    border-radius: 0 0 var(--r1-radius) var(--r1-radius); }
+  html.r1-lc #sidebar { display: block !important; float: none; }
+  html.r1-lc[data-r1-lc="desc"] #pageContent, html.r1-lc[data-r1-lc="info"] #sidebar { visibility: visible; }
+  html.r1-lc .problemindexholder { padding: 0; margin: 0; border: none !important; background: none !important; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html.r1-lc #pageContent > .second-level-menu { position: static; margin-bottom: 14px; }
+  html.r1-lc .second-level-menu-list { display: flex; flex-wrap: wrap; }
+  html.r1-lc .problem-statement .header { text-align: left; margin-bottom: 1.4em; }
+  html.r1-lc .problem-statement .header .title { font-size: 2.2rem; font-weight: 700; margin-bottom: .5em; }
+  html.r1-lc .problem-statement .header > div:not(.title) { display: inline-block; margin: 0 6px 6px 0; padding: 2px 10px; font-size: 1.2rem; border-radius: min(8px, var(--r1-r2)); background: var(--r1-soft); color: var(--r1-muted); }
+  html.r1-lc .problem-statement .header .property-title { display: inline; }
+}
+@media screen and (max-width: 1240px) { html.r1-lc #header .lang-chooser { display: none; } }
+
+/* a Codeforces page inside a pane (its submit, custom test or submissions page): only the content */
+html.r1-in { background: transparent !important; }
+html.r1-in :is(#header, .menu-box, #footer, #sidebar, .second-level-menu, #body > br, .button-up, .side-bell) { display: none !important; }
+html.r1-in #body { min-width: 0; max-width: none; padding: 0; }
+html.r1-in #pageContent { margin: 10px 12px !important; padding: 0 !important; min-height: 0; }
+html.r1-in :is(.datatable, .roundbox) { backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+html.r1-in .ace_editor { max-width: 100%; }
+/* the submit form: its short fields in rows, the editor over all the room that is left. Found by field names, not by markup */
+html.r1-in[data-r1-frame="form"] form:has([name="programTypeId"]) :is(table, tbody) { display: flex; flex-wrap: wrap; gap: 8px 16px; width: 100%; margin: 0; }
+html.r1-in[data-r1-frame="form"] form:has([name="programTypeId"]) tr { display: flex; align-items: center; gap: 8px; height: auto !important; min-height: 0; }
+html.r1-in[data-r1-frame="form"] form:has([name="programTypeId"]) td { display: block; float: none; width: auto; height: auto !important; padding: 0; text-align: left; }
+html.r1-in[data-r1-frame="form"] form:has([name="programTypeId"]) tr:has(#editor, textarea[name="source"]) { flex: 1 0 100%; }
+html.r1-in[data-r1-frame="form"] tr:has(#editor, textarea[name="source"]) > td:first-child:not(:has(#editor, textarea)) { display: none; }
+html.r1-in[data-r1-frame="form"] tr:has(#editor, textarea[name="source"]) > td:has(#editor, textarea) { flex: 1; min-width: 0; }
+html.r1-in[data-r1-frame="form"] :is(#editor, textarea[name="source"]) { box-sizing: border-box; position: relative; margin: 0; width: 100% !important; height: max(160px, calc(100vh - 170px)) !important; }
+
+@media (prefers-reduced-transparency: reduce) {
+  html.r1 { --r1-panel: var(--r1-tint); --r1-menu: var(--r1-tint); --r1-glass: none; }
+}
+@media print { html.r1 #r1-bg { display: none; } }
+
+/* the quick menu is open: a click in a frame (the code editor, the submissions) would not be heard by the page, and the menu
+   would stay. So a clear layer lies over the panes. (Not pointer-events: none on the frames: Chrome then loses some of the
+   first clicks after the menu has closed.) */
+html.r1-lc.r1-menu::after { content: ""; position: fixed; z-index: 41; inset: 66px 0 0; }

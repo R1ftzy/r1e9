@@ -1,0 +1,18 @@
+{
+  "categories": [
+    "appearance"
+  ],
+  "summary": {
+    "en-US": "Themes, fonts and glass for Codeforces, plus a LeetCode layout with a code editor. Unofficial."
+  },
+  "description": {
+    "en-US": "r1e9 restyles Codeforces. It is unofficial and not affiliated with Codeforces.\n\n- 15 themes: Catppuccin, Gruvbox, Tokyo Night, Nord, Dracula, Rosé Pine, Everforest, Kanagawa, One Dark, Solarized and more, with glass effects, fonts and backgrounds.\n- LeetCode layout for problem pages: the statement on the left, a Monaco code editor on the right, the tests below. Your code is saved per problem in the browser.\n- Submit sends your code through Codeforces' own submit form (you have to be signed in).\n- Run compiles and tests your code on your own computer. This needs the small optional runner from the source repository (Python), which listens on 127.0.0.1 only.\n\nClick the < > button in the Codeforces menu bar.\n\nSource code: https://github.com/R1ftzy/r1e9"
+  },
+  "homepage": {
+    "en-US": "https://github.com/R1ftzy/r1e9"
+  },
+  "version": {
+    "license": "MIT",
+    "approval_notes": "Source and build: the attached source archive. Only extension/editor/ is generated (Monaco editor, bundled and minified with esbuild). Every other file is shipped as written.\nTo reproduce (Node 22, npm 10): cd monaco && npm ci && npm run build   -> writes extension/editor/.\nThe lint warnings about innerHTML come from the Monaco bundle.\n\nThings that may look unusual:\n- form.js (MAIN world) puts the user's code into Codeforces' own submit form inside a same-origin frame and clicks its button, only after the user presses Submit.\n- frame.js (MAIN world) disables window.stop() only in the extension's own same-origin frames, because Codeforces pages stop loading when framed.\n- background.js posts code and test input to http://127.0.0.1:8017, an optional runner the user starts themselves (server/r1e9_runner.py), only after a real click on Run. Nothing is sent to any other server by the extension.\n- Fonts are loaded from Google Fonts when a theme uses one; this can be turned off in settings.\n\nTesting: themes and the editor work signed out on any problem page, e.g. https://codeforces.com/problemset/problem/4/A (turn on LeetCode layout from the < > menu). Submit needs a Codeforces account."
+  }
+}

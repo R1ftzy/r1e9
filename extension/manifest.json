@@ -62,7 +62,7 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "r1cf@r1ftz",
+      "id": "r1e9@r1ftz",
       "strict_min_version": "140.0",
       "data_collection_permissions": { "required": ["none"] }
     }
